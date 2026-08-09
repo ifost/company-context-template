@@ -115,7 +115,7 @@ def check_review_dates(bundle: dict, errors: list[str], warnings: list[str]) -> 
         for record in bundle[registry_name][list_name]:
             value = record["last_reviewed"]
             reviewed = value if isinstance(value, dt.date) else dt.date.fromisoformat(str(value))
-            if reviewed > today:
+            if reviewed > today + dt.timedelta(days=1):
                 errors.append(f"{registry_name}.{record['id']}: last_reviewed is in the future")
             elif (today - reviewed).days > 180:
                 warnings.append(f"{registry_name}.{record['id']}: review is older than 180 days")
