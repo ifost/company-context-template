@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -20,6 +21,18 @@ def git(repo: Path, *args: str, capture: bool = True) -> str:
     return result.stdout.strip() if capture else ""
 
 
+def remote_default_branch(repo: Path) -> str:
+    try:
+        symbolic = git(repo, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD")
+        return symbolic.removeprefix("origin/")
+    except subprocess.CalledProcessError:
+        advertised = git(repo, "ls-remote", "--symref", "origin", "HEAD")
+        match = re.search(r"^ref: refs/heads/([^\t]+)\tHEAD$", advertised, flags=re.MULTILINE)
+        if not match:
+            raise RuntimeError("could not determine the remote default branch")
+        return match.group(1)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("repo", nargs="?", default=".", help="Company Context checkout")
@@ -32,8 +45,7 @@ def main() -> int:
         if git(repo, "status", "--porcelain"):
             raise RuntimeError("working tree is not clean")
         branch = git(repo, "symbolic-ref", "--quiet", "--short", "HEAD")
-        remote_default = git(repo, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD")
-        expected = remote_default.removeprefix("origin/")
+        expected = remote_default_branch(repo)
         if branch != expected:
             raise RuntimeError(f"current branch is {branch!r}; expected {expected!r}")
 
