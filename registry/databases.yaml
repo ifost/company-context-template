@@ -1,0 +1,23 @@
+version: 1
+review_status: needs-confirmation
+databases:
+  - id: example-primary-database
+    name: Primary database - replace or remove during setup
+    status: needs-confirmation
+    purpose: needs-confirmation
+    environment: production
+    platform: needs-confirmation
+    console_or_docs_url: https://example.com/database-docs
+    owner_role: manager
+    allowed_roles:
+      - employee
+    data_classification: confidential
+    access:
+      request_via: needs-confirmation
+      approval_role: manager
+      authentication: needs-confirmation
+      network_requirements: needs-confirmation
+      read_only_path: needs-confirmation
+    schema_docs_url: https://example.com/schema
+    last_reviewed: "2026-08-10"
+    notes: Record aliases and processes only; never add credentials or connection strings.

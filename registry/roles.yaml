@@ -1,0 +1,31 @@
+version: 1
+review_status: needs-confirmation
+roles:
+  - id: employee
+    name: Employee
+    description: Baseline internal role. Specialised access is added through another role.
+    sponsor_role: manager
+    default_applications:
+      - github
+    default_locations:
+      - company-context-repository
+    default_databases: []
+    last_reviewed: "2026-08-10"
+  - id: contractor
+    name: Contractor
+    description: Time-bounded external worker with project-specific access only.
+    sponsor_role: manager
+    default_applications: []
+    default_locations: []
+    default_databases: []
+    last_reviewed: "2026-08-10"
+  - id: manager
+    name: Manager or sponsor
+    description: Confirms role need and requests access; this role is not a system administrator by default.
+    sponsor_role: manager
+    default_applications:
+      - github
+    default_locations:
+      - company-context-repository
+    default_databases: []
+    last_reviewed: "2026-08-10"

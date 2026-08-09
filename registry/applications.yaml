@@ -1,0 +1,96 @@
+version: 1
+review_status: needs-confirmation
+applications:
+  - id: github
+    name: GitHub
+    category: development
+    status: active
+    purpose: Hosts this repository and approved source repositories.
+    service_url: https://github.com/
+    install_url: https://cli.github.com/
+    used_by:
+      - employee
+      - manager
+    owner_role: manager
+    access:
+      request_via: Ask the repository owner or use the approved helpdesk process.
+      approval_role: manager
+      authentication: GitHub account, MFA and SSH key as required by company policy.
+      api_available: true
+      api_credential_process: Request the minimum required scope; store credentials only in the approved secret store.
+    guidance:
+      guide_url: https://docs.github.com/
+      skills_url: https://github.com/openai/skills
+    data_classification: internal
+    last_reviewed: "2026-08-10"
+    notes: Replace ownership and access wording during setup.
+  - id: example-helpdesk
+    name: Helpdesk system - replace during setup
+    category: helpdesk
+    status: needs-confirmation
+    purpose: Requests access and records support work.
+    service_url: https://example.com/helpdesk
+    install_url: https://example.com/helpdesk/install
+    used_by:
+      - employee
+      - contractor
+      - manager
+    owner_role: manager
+    access:
+      request_via: needs-confirmation
+      approval_role: manager
+      authentication: needs-confirmation
+      api_available: unknown
+      api_credential_process: needs-confirmation; never store the credential here.
+    guidance:
+      guide_url: https://example.com/helpdesk/guide
+      skills_url: https://github.com/example/example-helpdesk-skill
+    data_classification: internal
+    last_reviewed: "2026-08-10"
+    notes: Replace this example.
+  - id: example-payroll
+    name: Payroll system - replace during setup
+    category: payroll
+    status: needs-confirmation
+    purpose: Payroll processing and employee pay records.
+    service_url: https://example.com/payroll
+    install_url: https://example.com/payroll/install
+    used_by:
+      - employee
+      - manager
+    owner_role: manager
+    access:
+      request_via: needs-confirmation
+      approval_role: manager
+      authentication: needs-confirmation
+      api_available: unknown
+      api_credential_process: needs-confirmation; never store the credential here.
+    guidance:
+      guide_url: https://example.com/payroll/guide
+      skills_url: https://github.com/example/example-payroll-skill
+    data_classification: restricted
+    last_reviewed: "2026-08-10"
+    notes: Replace this example.
+  - id: example-hr
+    name: HR system - replace during setup
+    category: hr
+    status: needs-confirmation
+    purpose: Employment records, policies and leave workflows.
+    service_url: https://example.com/hr
+    install_url: https://example.com/hr/install
+    used_by:
+      - employee
+      - manager
+    owner_role: manager
+    access:
+      request_via: needs-confirmation
+      approval_role: manager
+      authentication: needs-confirmation
+      api_available: unknown
+      api_credential_process: needs-confirmation; never store the credential here.
+    guidance:
+      guide_url: https://example.com/hr/guide
+      skills_url: https://github.com/example/example-hr-skill
+    data_classification: restricted
+    last_reviewed: "2026-08-10"
+    notes: Replace this example.

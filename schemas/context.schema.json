@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Company Context registry bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["applications", "locations", "databases", "roles"],
+  "properties": {
+    "applications": {"$ref": "#/$defs/applicationRegistry"},
+    "locations": {"$ref": "#/$defs/locationRegistry"},
+    "databases": {"$ref": "#/$defs/databaseRegistry"},
+    "roles": {"$ref": "#/$defs/roleRegistry"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "date": {"type": "string", "format": "date"},
+    "url": {
+      "oneOf": [
+        {"type": "string", "pattern": "^https://"},
+        {"const": "needs-confirmation"}
+      ]
+    },
+    "classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+    "status": {"enum": ["active", "pilot", "retiring", "inactive", "needs-confirmation"]},
+    "registryHeader": {
+      "type": "object",
+      "required": ["version", "review_status"],
+      "properties": {
+        "version": {"const": 1},
+        "review_status": {"enum": ["current", "needs-confirmation", "incomplete"]}
+      }
+    },
+    "applicationRegistry": {
+      "allOf": [
+        {"$ref": "#/$defs/registryHeader"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["applications"],
+          "properties": {
+            "version": true,
+            "review_status": true,
+            "applications": {"type": "array", "items": {"$ref": "#/$defs/application"}}
+          }
+        }
+      ]
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "status", "purpose", "service_url", "install_url", "used_by", "owner_role", "access", "guidance", "data_classification", "last_reviewed", "notes"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 2},
+        "category": {"enum": ["helpdesk", "payroll", "hr", "finance", "identity", "collaboration", "development", "security", "productivity", "line-of-business", "ai-assistant", "other"]},
+        "status": {"$ref": "#/$defs/status"},
+        "purpose": {"type": "string", "minLength": 3},
+        "service_url": {"$ref": "#/$defs/url"},
+        "install_url": {"$ref": "#/$defs/url"},
+        "used_by": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "owner_role": {"$ref": "#/$defs/id"},
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["request_via", "approval_role", "authentication", "api_available", "api_credential_process"],
+          "properties": {
+            "request_via": {"type": "string", "minLength": 3},
+            "approval_role": {"$ref": "#/$defs/id"},
+            "authentication": {"type": "string", "minLength": 3},
+            "api_available": {"enum": [true, false, "unknown"]},
+            "api_credential_process": {"type": "string", "minLength": 3}
+          }
+        },
+        "guidance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["guide_url", "skills_url"],
+          "properties": {
+            "guide_url": {"$ref": "#/$defs/url"},
+            "skills_url": {"$ref": "#/$defs/url"}
+          }
+        },
+        "data_classification": {"$ref": "#/$defs/classification"},
+        "last_reviewed": {"$ref": "#/$defs/date"},
+        "notes": {"type": "string"}
+      }
+    },
+    "locationRegistry": {
+      "allOf": [
+        {"$ref": "#/$defs/registryHeader"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["locations"],
+          "properties": {
+            "version": true,
+            "review_status": true,
+            "locations": {"type": "array", "items": {"$ref": "#/$defs/location"}}
+          }
+        }
+      ]
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type", "status", "url", "purpose", "source_of_truth_owner_role", "used_by", "access_request", "data_classification", "bot_access", "retention", "last_reviewed", "notes"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 2},
+        "type": {"enum": ["github-repository", "gitlab-repository", "sharepoint", "onedrive", "google-drive", "dropbox", "shared-drive", "file-share", "saas", "archive", "other"]},
+        "status": {"$ref": "#/$defs/status"},
+        "url": {"$ref": "#/$defs/url"},
+        "purpose": {"type": "string", "minLength": 3},
+        "source_of_truth_owner_role": {"$ref": "#/$defs/id"},
+        "used_by": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "access_request": {"type": "string", "minLength": 3},
+        "data_classification": {"$ref": "#/$defs/classification"},
+        "bot_access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed", "conditions", "auto_clone"],
+          "properties": {
+            "allowed": {"enum": [true, false, "conditional"]},
+            "conditions": {"type": "string", "minLength": 3},
+            "auto_clone": {"type": "boolean"}
+          }
+        },
+        "retention": {"type": "string", "minLength": 3},
+        "last_reviewed": {"$ref": "#/$defs/date"},
+        "notes": {"type": "string"}
+      }
+    },
+    "databaseRegistry": {
+      "allOf": [
+        {"$ref": "#/$defs/registryHeader"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["databases"],
+          "properties": {
+            "version": true,
+            "review_status": true,
+            "databases": {"type": "array", "items": {"$ref": "#/$defs/database"}}
+          }
+        }
+      ]
+    },
+    "database": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "purpose", "environment", "platform", "console_or_docs_url", "owner_role", "allowed_roles", "data_classification", "access", "schema_docs_url", "last_reviewed", "notes"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 2},
+        "status": {"$ref": "#/$defs/status"},
+        "purpose": {"type": "string", "minLength": 3},
+        "environment": {"enum": ["production", "staging", "development", "analytics", "other"]},
+        "platform": {"type": "string", "minLength": 2},
+        "console_or_docs_url": {"$ref": "#/$defs/url"},
+        "owner_role": {"$ref": "#/$defs/id"},
+        "allowed_roles": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "data_classification": {"$ref": "#/$defs/classification"},
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["request_via", "approval_role", "authentication", "network_requirements", "read_only_path"],
+          "properties": {
+            "request_via": {"type": "string", "minLength": 3},
+            "approval_role": {"$ref": "#/$defs/id"},
+            "authentication": {"type": "string", "minLength": 3},
+            "network_requirements": {"type": "string", "minLength": 3},
+            "read_only_path": {"type": "string", "minLength": 3}
+          }
+        },
+        "schema_docs_url": {"$ref": "#/$defs/url"},
+        "last_reviewed": {"$ref": "#/$defs/date"},
+        "notes": {"type": "string"}
+      }
+    },
+    "roleRegistry": {
+      "allOf": [
+        {"$ref": "#/$defs/registryHeader"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["roles"],
+          "properties": {
+            "version": true,
+            "review_status": true,
+            "roles": {"type": "array", "items": {"$ref": "#/$defs/role"}}
+          }
+        }
+      ]
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "sponsor_role", "default_applications", "default_locations", "default_databases", "last_reviewed"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 2},
+        "description": {"type": "string", "minLength": 3},
+        "sponsor_role": {"$ref": "#/$defs/id"},
+        "default_applications": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "default_locations": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "default_databases": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+        "last_reviewed": {"$ref": "#/$defs/date"}
+      }
+    }
+  }
+}

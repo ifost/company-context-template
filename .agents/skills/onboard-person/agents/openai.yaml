@@ -1,0 +1,4 @@
+interface:
+  display_name: "Onboard a Person"
+  short_description: "Set up safe, role-aware company access"
+  default_prompt: "Use $onboard-person to onboard this employee or contractor safely."

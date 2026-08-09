@@ -1,0 +1,40 @@
+version: 1
+review_status: needs-confirmation
+locations:
+  - id: company-context-repository
+    name: Company Context repository
+    type: github-repository
+    status: active
+    url: https://github.com/example/company-context
+    purpose: Company systems, data, access, governance and onboarding registry.
+    source_of_truth_owner_role: manager
+    used_by:
+      - employee
+      - manager
+    access_request: Ask the repository owner for least-privilege access.
+    data_classification: internal
+    bot_access:
+      allowed: conditional
+      conditions: The user must be approved for this private repository.
+      auto_clone: true
+    retention: Retain Git history; review current facts at least every six months.
+    last_reviewed: "2026-08-10"
+    notes: Replace the URL and owner during setup.
+  - id: example-shared-drive
+    name: Shared document library - replace during setup
+    type: shared-drive
+    status: needs-confirmation
+    url: https://example.com/shared-drive
+    purpose: needs-confirmation
+    source_of_truth_owner_role: manager
+    used_by:
+      - employee
+    access_request: needs-confirmation
+    data_classification: confidential
+    bot_access:
+      allowed: conditional
+      conditions: Use only an approved connector and only after the user's access is confirmed.
+      auto_clone: false
+    retention: needs-confirmation
+    last_reviewed: "2026-08-10"
+    notes: Replace this example with SharePoint, OneDrive, Google Drive, Dropbox or another source.
